@@ -79,10 +79,10 @@ assert execute(original,False)==execute(reordered,True)
 
 # 交付文件引用、代码围栏与图片尺寸上限。
 root=Path(__file__).resolve().parent.parent
-for name in ['README.md']+[f'作业{i}.md' for i in range(4,9)]:
+for name in ['README.md']+[f'作业{i}.md' for i in range(4,10)]:
     p=root/name;body=p.read_text()
     assert body.count('```')%2==0,name
     for url in re.findall(r'!?\[[^\]]*\]\(([^)]+)\)',body):
         if '://' not in url and not url.startswith('#'):assert (p.parent/url).exists(),(name,url)
-for i in range(4,9):assert (root/'imgs'/f'{i}_answers.png').stat().st_size<1_000_000
+for i in range(4,10):assert (root/'imgs'/f'{i}_answers.png').stat().st_size<1_000_000
 print('PASS: arithmetic, reachable scheduling states, minimum cycle mean, reservations, MIPS delay-slot semantics, links and image sizes')
