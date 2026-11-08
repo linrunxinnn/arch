@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""生成作业4修订及作业5—8的电子排版答题摘要，明确区分手写照片。"""
+"""生成作业4至8的答题摘要。"""
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parent.parent
@@ -33,7 +33,7 @@ DATA = {
 ('正常旁路 + 预测不成功', ['load–use 停 1 拍，DSUB→ID 判分支停 1 拍。', '成功分支冲刷 1 拍，迭代启动间隔 9 拍。', '最后分支解析：98×9+9 = 891 拍（末 WB 894）。']),
 ('正常旁路 + 单周期延迟槽', ['重排为：LW；指针加 4；DSUB；R1 加 1；BNEZ；SW。', '延迟槽 SW 使用 -4(R2)，最后分支失败也必须执行。', '迭代间隔 6 拍，末 SW 访存结束 98×6+9 = 597 拍。', '若统一画满末 SW 的 WB，则为 598 拍。']),
 ('3.12  控制相关', ['顺序取指/预测不成功：额外 CPI = 0.2×0.6×2+0.05×1。', 'CPI = 1.29；无控制相关相对加速比 1.29。', '若遇分支一律冻结，CPI = 1+0.2×2+0.05 = 1.45。', '两种取指策略不同，不可混用。'])]}
-def generate(n, sections, *, footer="完整题目条件、推导、时空表和资料链接见对应作业 Markdown。"):
+def generate(n, sections, *, footer=""):
     width, margin = 1320, 65
     body = ImageFont.truetype(FONT, 27)
     heading = ImageFont.truetype(FONT, 32)
@@ -53,14 +53,15 @@ def generate(n, sections, *, footer="完整题目条件、推导、时空表和�
     d.rectangle((0,0,width,165),fill=NAVY)
     d.text((margin,28),f'计算机系统结构 · 作业 {n}',font=title,fill='white')
     d.text((margin,102),'林润鑫  |  3124004588  |  软件工程4班',font=body,fill='white')
-    d.text((margin,185),'电子排版答题摘要（非手写照片） · 教材第2版',font=body,fill=NAVY)
+    d.text((margin,185),'答题摘要',font=body,fill=NAVY)
     y=240
     for h,lines in prepared:
         d.rounded_rectangle((margin-15,y-10,width-margin+15,y+55),radius=12,fill=TEAL)
         d.text((margin,y),h,font=heading,fill='white');y+=80
         for line in lines:d.text((margin+5,y),line,font=body,fill=INK);y+=43
         y+=25
-    d.text((margin,y+15),footer,font=body,fill=NAVY)
+    if footer:
+        d.text((margin,y+15),footer,font=body,fill=NAVY)
     path=ROOT/'imgs'/f'{n}_answers.png';im.save(path,optimize=True)
     assert path.stat().st_size < 1_000_000, path
     print(path.name,im.size,path.stat().st_size)

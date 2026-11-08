@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""沿用作业4—8的样式，生成第九次作业电子排版答题摘要。"""
+"""生成第九次作业答题摘要。"""
 from gen_imgs_5_8 import generate
 
 SECTIONS = [
@@ -35,4 +35,4 @@ SECTIONS = [
 ]
 
 if __name__ == '__main__':
-    generate(9, SECTIONS, footer="完整题意、解释、示例和教材页码见作业9.md。")
+    generate(9, SECTIONS)
